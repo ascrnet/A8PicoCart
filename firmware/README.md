@@ -2,6 +2,19 @@
 
 This version includes the improvements suggested by users on the Atarige [forum](https://forums.atariage.com/topic/351546-a8picocart-unocart-on-a-raspberry-pi-pico/). ​
 
+## xx/xx/2026
+ 
+Coming soon....
+
+Updating welcome.txt When Performing a Factory Reset (@ascrnet)
+
+Don't use the bus all the time; use it only when necessary for the cartridges: (@ascrnet)
+ - Phoenix
+ - Turbosoft
+ - Jacart
+ - Low standard
+ - Ultracart
+ - Decoded atrax
 
 ## 11/21/2026
 
