@@ -841,18 +841,22 @@ void __not_in_flash_func(emulate_XEGS_32k)(char switchable) {
 
         if (!(pins & S4_GPIO_MASK) && rd4_high)
 		{	// s4 low
-            SET_DATA_MODE_OUT;
-            addr = pins & ADDR_GPIO_MASK;
-            gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)(*(bankPtr+addr))) << 13);
+			if (pins & RW_GPIO_MASK) {
+            	SET_DATA_MODE_OUT;
+            	addr = pins & ADDR_GPIO_MASK;
+            	gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)(*(bankPtr+addr))) << 13);
+			}
 			// wait for phi2 low
 			while (gpio_get_all() & PHI2_GPIO_MASK) ;
 			SET_DATA_MODE_IN;
 		}
 		else if (!(pins & S5_GPIO_MASK) && rd5_high)
 		{	// s5 low
-            SET_DATA_MODE_OUT;
-            addr = pins & ADDR_GPIO_MASK;
-            gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)cart_ram[0x6000|addr]) << 13);
+			if (pins & RW_GPIO_MASK) {
+            	SET_DATA_MODE_OUT;
+            	addr = pins & ADDR_GPIO_MASK;
+            	gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)cart_ram[0x6000|addr]) << 13);
+			}
 			// wait for phi2 low
 			while (gpio_get_all() & PHI2_GPIO_MASK) ;
 			SET_DATA_MODE_IN;
@@ -897,18 +901,22 @@ void __not_in_flash_func(emulate_XEGS_64k)(char switchable) {
 
         if (!(pins & S4_GPIO_MASK) && rd4_high)
 		{	// s4 low
-            SET_DATA_MODE_OUT;
-            addr = pins & ADDR_GPIO_MASK;
-            gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)(*(bankPtr+addr))) << 13);
+			if (pins & RW_GPIO_MASK) {
+            	SET_DATA_MODE_OUT;
+            	addr = pins & ADDR_GPIO_MASK;
+            	gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)(*(bankPtr+addr))) << 13);
+			}
 			// wait for phi2 low
 			while (gpio_get_all() & PHI2_GPIO_MASK) ;
 			SET_DATA_MODE_IN;
 		}
 		else if (!(pins & S5_GPIO_MASK) && rd5_high)
 		{	// s5 low
-            SET_DATA_MODE_OUT;
-            addr = pins & ADDR_GPIO_MASK;
-            gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)cart_ram[0xE000|addr]) << 13);
+			if (pins & RW_GPIO_MASK) {
+            	SET_DATA_MODE_OUT;
+            	addr = pins & ADDR_GPIO_MASK;
+            	gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)cart_ram[0xE000|addr]) << 13);
+			}
 			// wait for phi2 low
 			while (gpio_get_all() & PHI2_GPIO_MASK) ;
 			SET_DATA_MODE_IN;
@@ -953,18 +961,22 @@ void __not_in_flash_func(emulate_XEGS_128k)(char switchable) {
 
         if (!(pins & S4_GPIO_MASK) && rd4_high)
 		{	// s4 low
-            SET_DATA_MODE_OUT;
-            addr = pins & ADDR_GPIO_MASK;
-            gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)(*(bankPtr+addr))) << 13);
+			if (pins & RW_GPIO_MASK) {
+            	SET_DATA_MODE_OUT;
+            	addr = pins & ADDR_GPIO_MASK;
+            	gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)(*(bankPtr+addr))) << 13);
+			}
 			// wait for phi2 low
 			while (gpio_get_all() & PHI2_GPIO_MASK) ;
 			SET_DATA_MODE_IN;
 		}
 		else if (!(pins & S5_GPIO_MASK) && rd5_high)
 		{	// s5 low
-            SET_DATA_MODE_OUT;
-            addr = pins & ADDR_GPIO_MASK;
-            gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)cart_ram[0x1E000|addr]) << 13);
+			if (pins & RW_GPIO_MASK) {
+            	SET_DATA_MODE_OUT;
+            	addr = pins & ADDR_GPIO_MASK;
+            	gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)cart_ram[0x1E000|addr]) << 13);
+			}
 			// wait for phi2 low
 			while (gpio_get_all() & PHI2_GPIO_MASK) ;
 			SET_DATA_MODE_IN;
