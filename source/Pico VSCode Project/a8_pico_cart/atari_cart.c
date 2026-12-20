@@ -1018,17 +1018,25 @@ void __not_in_flash_func(emulate_bounty_bob)() {
 		
         if (!(pins & S4_GPIO_MASK))
 		{	// s4 low
-			SET_DATA_MODE_OUT;
-            addr = pins & ADDR_GPIO_MASK;
+			if (pins & RW_GPIO_MASK) {
+                SET_DATA_MODE_OUT;
+                addr = pins & ADDR_GPIO_MASK;
+                if (addr & 0x1000) {
+                    gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)(*(bankPtr2+(addr&0xFFF)))) << 13);
+                }
+                else {
+                    gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)(*(bankPtr1+(addr&0xFFF)))) << 13);
+                }
+            }
+
+			addr = pins & ADDR_GPIO_MASK;
 			if (addr & 0x1000) {
-	            gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)(*(bankPtr2+(addr&0xFFF)))) << 13);
 				if (addr == 0x1FF6) bankPtr2 = &cart_ram[0x4000];
 				else if (addr == 0x1FF7) bankPtr2 = &cart_ram[0x5000];
 				else if (addr == 0x1FF8) bankPtr2 = &cart_ram[0x6000];
 				else if (addr == 0x1FF9) bankPtr2 = &cart_ram[0x7000];
 			}
 			else {
-				gpio_put_masked(DATA_GPIO_MASK, ((uint32_t)(*(bankPtr1+(addr&0xFFF)))) << 13);
 				if (addr == 0x0FF6) bankPtr1 = &cart_ram[0];
 				else if (addr == 0x0FF7) bankPtr1 = &cart_ram[0x1000];
 				else if (addr == 0x0FF8) bankPtr1 = &cart_ram[0x2000];
